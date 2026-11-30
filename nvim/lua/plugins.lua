@@ -25,12 +25,11 @@ vim.pack.add({
   { src = "https://github.com/tpope/vim-fugitive" },
   { src = "https://github.com/lewis6991/gitsigns.nvim" },
   { src = "https://github.com/sindrets/diffview.nvim" },
-  { src = "https://github.com/folke/which-key.nvim" },
 
   { src = "https://github.com/ojroques/nvim-hardline" },
   { src = "https://github.com/nvim-mini/mini.cursorword" },
   { src = "https://github.com/nvim-mini/mini.icons" },
   { src = "https://github.com/metiftikci/todo.vim" },
 
-  { src = "https://github.com/sainnhe/sonokai" },
+  { src = "https://github.com/folke/tokyonight.nvim" },
 })

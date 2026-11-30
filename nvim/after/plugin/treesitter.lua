@@ -6,4 +6,5 @@ end
 
 -- ftplugin/*.lua içindeki vim.treesitter.start() çağrılarının ihtiyaç duyduğu parser'lar.
 -- Zaten kurulu olanlar için install() hiçbir şey yapmaz.
-require('nvim-treesitter').install({ 'c_sharp', 'css', 'html', 'javascript', 'typescript', 'tsx' })
+-- 'comment': yorumlardaki TODO / FIXME / NOTE / HACK gibi etiketleri renklendirir.
+require('nvim-treesitter').install({ 'c_sharp', 'css', 'html', 'javascript', 'typescript', 'tsx', 'comment' })
