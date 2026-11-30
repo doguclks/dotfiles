@@ -270,7 +270,7 @@ end)
 -- Kısayol Rehberi (Cheat Sheet)
 -- ============================================================================
 local cheatsheet_choices = {
-  { id = 'spawn_tab',    label = '📑 [Cmd + t / Ctrl + t]       Yeni Tab Aç' },
+  { id = 'spawn_tab',    label = '📑 [Cmd + t]                 Yeni Tab Aç' },
   { id = 'rename_tab',   label = '✏️  [F2 / Cmd + Shift + e]     Sekmeyi Yeniden İsimlendir' },
   { id = 'close_tab',    label = '🗑️  [Cmd + w / Ctrl + Shift + w] Mevcut Tabı Kapat' },
   { id = 'next_tab',     label = '➡️  [Cmd + Shift + ] / Ctrl + Tab] Sonraki Tab' },
@@ -280,12 +280,12 @@ local cheatsheet_choices = {
   { id = 'tab_jump',     label = '🚀 [Cmd + 1..9 / Alt + 1..9]   Sekmelere Doğrudan Zıpla (1-9)' },
   { id = 'quick_select', label = '⚡ [Cmd + Shift + Space]      QuickSelect (Metin / Link / Hash Hızlı Kopyala)' },
   { id = 'nvim_scrollback', label = '📝 [F3 / Cmd + Shift + s]    Terminal Geçmişini Neovim\'de Aç' },
-  { id = 'zoom_pane',    label = '🔍 [Ctrl + f / Cmd + Shift + z] Pane Zoom (Büyüt / Odaklan)' },
+  { id = 'zoom_pane',    label = '🔍 [Cmd + Shift + z / Alt + z] Pane Zoom (Büyüt / Odaklan)' },
   { id = 'search_mode',  label = '🔎 [Cmd + f / Ctrl + Shift + f] Terminal Geçmişinde Canlı Arama' },
-  { id = 'pane_left',    label = '🧭 [Ctrl + h]                 Pane Gezinme (Sol)' },
-  { id = 'pane_down',    label = '🧭 [Ctrl + j]                 Pane Gezinme (Aşağı)' },
-  { id = 'pane_up',      label = '🧭 [Ctrl + k]                 Pane Gezinme (Yukarı)' },
-  { id = 'pane_right',   label = '🧭 [Ctrl + l]                 Pane Gezinme (Sağ)' },
+  { id = 'pane_left',    label = '🧭 [Cmd + h]                  Pane Gezinme (Sol)' },
+  { id = 'pane_down',    label = '🧭 [Cmd + j]                  Pane Gezinme (Aşağı)' },
+  { id = 'pane_up',      label = '🧭 [Cmd + k]                  Pane Gezinme (Yukarı)' },
+  { id = 'pane_right',   label = '🧭 [Cmd + l]                  Pane Gezinme (Sağ)' },
   { id = 'resize_left',  label = '📏 [Ctrl + Shift + h]         Pane Boyutlandırma (Sola 5)' },
   { id = 'resize_down',  label = '📏 [Ctrl + Shift + j]         Pane Boyutlandırma (Aşağı 5)' },
   { id = 'resize_up',    label = '📏 [Ctrl + Shift + k]         Pane Boyutlandırma (Yukarı 5)' },
@@ -296,7 +296,7 @@ local cheatsheet_choices = {
   { id = 'split_right',  label = '🪟 [Ctrl + Alt + l]           Pane Bölme (Sağ %50)' },
   { id = 'close_pane',   label = '❌ [Ctrl + Alt + x]           Geçerli Pane\'i Kapat' },
   { id = 'fullscreen',   label = '🖥️  [Cmd + Ctrl + f / F11]    Tam Ekran (Aç / Kapat)' },
-  { id = 'font_zoom',    label = '🔍 [Cmd / Ctrl + Tekerlek]   Font Yakınlaştır / Uzaklaştır (Cmd + 0 Sıfırla)' },
+  { id = 'font_zoom',    label = '🔍 [Cmd + Tekerlek]          Font Yakınlaştır / Uzaklaştır (Cmd + 0 Sıfırla)' },
   { id = 'palette',      label = '⚙️  [Cmd + Shift + p]         WezTerm Komut Paleti' },
   { id = 'reload',       label = '🔄 [Cmd + Shift + r]         Ayarları Yeniden Yükle' },
 }
@@ -367,11 +367,11 @@ local show_cheatsheet = wezterm.action.InputSelector {
   end),
 }
 
--- Fare ile kısayol rehberini açma (Ctrl + Sağ Tık) ve Font Büyütme/Küçültme (Cmd/Ctrl + Fare Tekerleği)
+-- Fare ile kısayol rehberini açma (Cmd + Sağ Tık) ve Font Büyütme/Küçültme (Cmd + Fare Tekerleği)
 config.mouse_bindings = {
   {
     event = { Down = { streak = 1, button = 'Right' } },
-    mods = 'CTRL',
+    mods = 'CMD',
     action = show_cheatsheet,
   },
   -- Cmd + Fare Tekerleği ile Font Yakınlaştır / Uzaklaştır
@@ -383,17 +383,6 @@ config.mouse_bindings = {
   {
     event = { Down = { streak = 1, button = { WheelDown = 1 } } },
     mods = 'CMD',
-    action = wezterm.action.DecreaseFontSize,
-  },
-  -- Ctrl + Fare Tekerleği ile Font Yakınlaştır / Uzaklaştır
-  {
-    event = { Down = { streak = 1, button = { WheelUp = 1 } } },
-    mods = 'CTRL',
-    action = wezterm.action.IncreaseFontSize,
-  },
-  {
-    event = { Down = { streak = 1, button = { WheelDown = 1 } } },
-    mods = 'CTRL',
     action = wezterm.action.DecreaseFontSize,
   },
 }
@@ -412,7 +401,6 @@ config.keys = {
 
   -- Tab Yönetimi (macOS Cmd + t/w ve standart kısayollar)
   { key = "t", mods = "CMD", action = wezterm.action.SpawnTab "CurrentPaneDomain" },
-  { key = "t", mods = "CTRL", action = wezterm.action.SpawnTab "CurrentPaneDomain" },
   { key = "t", mods = "CTRL|SHIFT", action = wezterm.action.SpawnTab "CurrentPaneDomain" },
   { key = "w", mods = "CMD", action = wezterm.action.CloseCurrentTab { confirm = false } },
   { key = "w", mods = "CTRL|SHIFT", action = wezterm.action.CloseCurrentTab { confirm = false } },
@@ -464,16 +452,15 @@ config.keys = {
   -- Pane Zoom & Arama
   { key = "f", mods = "CMD", action = wezterm.action.Search "CurrentSelectionOrEmptyString" },
   { key = "f", mods = "CTRL|SHIFT", action = wezterm.action.Search "CurrentSelectionOrEmptyString" },
-  { key = "f", mods = "CTRL", action = wezterm.action.TogglePaneZoomState },
   { key = "z", mods = "CMD|SHIFT", action = wezterm.action.TogglePaneZoomState },
   { key = "z", mods = "CTRL|SHIFT", action = wezterm.action.TogglePaneZoomState },
   { key = "z", mods = "ALT", action = wezterm.action.TogglePaneZoomState },
 
-  -- Pane Gezinme (Vim Style)
-  { key = "h", mods = "CTRL", action = wezterm.action.ActivatePaneDirection "Left" },
-  { key = "j", mods = "CTRL", action = wezterm.action.ActivatePaneDirection "Down" },
-  { key = "k", mods = "CTRL", action = wezterm.action.ActivatePaneDirection "Up" },
-  { key = "l", mods = "CTRL", action = wezterm.action.ActivatePaneDirection "Right" },
+  -- Pane Gezinme (Vim Style, Cmd + h/j/k/l; Cmd+h macOS'un 'Gizle' kısayolunu ezer)
+  { key = "h", mods = "CMD", action = wezterm.action.ActivatePaneDirection "Left" },
+  { key = "j", mods = "CMD", action = wezterm.action.ActivatePaneDirection "Down" },
+  { key = "k", mods = "CMD", action = wezterm.action.ActivatePaneDirection "Up" },
+  { key = "l", mods = "CMD", action = wezterm.action.ActivatePaneDirection "Right" },
 
   -- Pane Boyutlandırma (Shift ile)
   { key = "h", mods = "CTRL|SHIFT", action = wezterm.action.AdjustPaneSize { "Left", 5 } },

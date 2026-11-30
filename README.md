@@ -200,3 +200,5 @@ Leader tuşu: **`Space` (Boşluk)**.
 | `Alt + f` | Aktif paneli büyüt / eski haline döndür (zoom) |
 | `Alt + x` | Aktif paneli kapat |
 | `F1` | Tüm kısayolları gösteren rehber |
+
+> `wezterm.mac.lua` farklı kısayollar kullanır: panel gezinme `Cmd + h/j/k/l`, boyutlandırma `Ctrl + Shift + h/j/k/l`, zoom `Cmd + Shift + z`. Tüm liste için `F1`.
