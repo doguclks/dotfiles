@@ -11,9 +11,9 @@ dotfiles/
 │   ├── lua/               macOS / Linux: ~/.config/nvim
 │   ├── after/  ftplugin/  ftdetect/  syntax/
 │   └── nvim-pack-lock.json
-├── wezterm/            → WezTerm konfigürasyonları (çapraz platform + macOS)
-├── .wezterm.lua
-└── .wezterm.mac.lua
+└── wezterm/            → WezTerm konfigürasyonları
+    ├── wezterm.lua        Çapraz platform (Windows / macOS / Linux)
+    └── wezterm.mac.lua    Yalnızca macOS
 ```
 
 ---
@@ -23,13 +23,13 @@ dotfiles/
 - **Paket Yöneticisi:** Neovim 0.12'nin yerleşik `vim.pack`'i. Eklentiler `nvim/lua/plugins.lua`'da tanımlı, sürümler `nvim/nvim-pack-lock.json`'da sabit.
 - **Otomatik Tamamlama:** [nvim-cmp](https://github.com/hrsh7th/nvim-cmp) (LSP, imza yardımı, buffer, path, cmdline, calc, vsnip kaynakları)
 - **LSP:** Native `vim.lsp.config` / `vim.lsp.enable` + [nvim-lspconfig](https://github.com/neovim/nvim-lspconfig): Lua (`lua_ls`), TypeScript/JavaScript (`ts_ls`), C# ([roslyn.nvim](https://github.com/seblyng/roslyn.nvim)). İlerleme bildirimi için [fidget.nvim](https://github.com/j-hui/fidget.nvim).
-- **Sözdizimi Vurgulama:** [nvim-treesitter](https://github.com/nvim-treesitter/nvim-treesitter) (`main` branch): `c_sharp`, `css`, `html`, `javascript`, `typescript`, `tsx`
+- **Sözdizimi Vurgulama:** [nvim-treesitter](https://github.com/nvim-treesitter/nvim-treesitter) (`main` branch): `c_sharp`, `css`, `html`, `javascript`, `typescript`, `tsx`, `comment` (TODO / FIXME vurgusu)
 - **Bulanık Arama:** [telescope.nvim](https://github.com/nvim-telescope/telescope.nvim) + `live-grep-args`, `file-browser`, `ui-select`
 - **Git:** [vim-fugitive](https://github.com/tpope/vim-fugitive), [gitsigns.nvim](https://github.com/lewis6991/gitsigns.nvim), [diffview.nvim](https://github.com/sindrets/diffview.nvim)
-- **Arayüz:** [sonokai](https://github.com/sainnhe/sonokai) tema, [nvim-hardline](https://github.com/ojroques/nvim-hardline) durum çubuğu, [which-key.nvim](https://github.com/folke/which-key.nvim), [mini.icons](https://github.com/nvim-mini/mini.icons), [mini.cursorword](https://github.com/nvim-mini/mini.cursorword)
+- **Arayüz:** [tokyonight.nvim](https://github.com/folke/tokyonight.nvim) tema, [nvim-hardline](https://github.com/ojroques/nvim-hardline) durum çubuğu, [mini.icons](https://github.com/nvim-mini/mini.icons), [mini.cursorword](https://github.com/nvim-mini/mini.cursorword)
 - **C# Test Çalıştırıcı:** `:RunXUnitClass`, açık dosyadaki xUnit test sınıfını `dotnet test --filter` ile yeni bir sekmede çalıştırır.
 - **Yapay Zeka (AI) Kopyalama:** `<leader>yl`, `<leader>yc`, `<leader>yf` ile AI sohbetlerine doğrudan dosya yolu, kod bloğu veya sınıf/fonksiyon adı aktarma.
-- **Terminal:** [WezTerm](https://wezfurlong.org/wezterm/) (Acrylic / Blur, sekme isimlendirme, kısayol rehberi, Windows & macOS uyumlu).
+- **Terminal:** [WezTerm](https://wezfurlong.org/wezterm/) (Mica / Acrylic arka plan, tema seçici, workspace'ler, kısayol rehberi, Windows & macOS uyumlu).
 
 ---
 
@@ -128,7 +128,7 @@ cp ~/dotfiles/wezterm/wezterm.lua ~/.wezterm.lua
 
 ## ⌨️ Temel Kısayollar (Cheat Sheet)
 
-Leader tuşu: **`Space` (Boşluk)**. `<leader>` ile başlayan tüm kısayollar which-key menüsünde de görünür.
+Leader tuşu: **`Space` (Boşluk)**.
 
 ### 📁 Dosya ve Arama (Telescope)
 | Kısayol | Açıklama |
@@ -148,6 +148,7 @@ Leader tuşu: **`Space` (Boşluk)**. `<leader>` ile başlayan tüm kısayollar w
 | `<leader>hh` | Arama vurgusunu temizle (`:noh`) |
 | `<leader>ed` | Dosyayı DOS satır sonlarıyla yeniden aç |
 | `<leader>oc` | Neovim konfigürasyonunu yeni sekmede aç |
+| `<leader>cc` | Satırı (visual modda: seçimi) sistem panosuna kopyala |
 
 ### 🌿 Git (Fugitive, Gitsigns & Diffview)
 | Kısayol | Açıklama |
@@ -189,3 +190,13 @@ Leader tuşu: **`Space` (Boşluk)**. `<leader>` ile başlayan tüm kısayollar w
 | `<leader>yl` | Normal / Visual | Dosya yolu ve satır numaralarını panoya kopyalar (`src/app.ts:12-25`) |
 | `<leader>yc` | Normal / Visual | Seçili kodu dosya referansıyla markdown blok olarak kopyalar |
 | `<leader>yf` | Normal | İmlecin bulunduğu sınıf / fonksiyon / metot adını dosya referansıyla kopyalar |
+
+### 🖥️ WezTerm Panel Kısayolları (`wezterm.lua`)
+| Kısayol | Açıklama |
+|---|---|
+| `Alt + v` / `Alt + s` | Paneli dikey (yan yana) / yatay (alt alta) böl |
+| `Alt + h/j/k/l` | Paneller arasında gezin |
+| `Alt + Shift + h/j/k/l` | Paneli sola / aşağı / yukarı / sağa boyutlandır |
+| `Alt + f` | Aktif paneli büyüt / eski haline döndür (zoom) |
+| `Alt + x` | Aktif paneli kapat |
+| `F1` | Tüm kısayolları gösteren rehber |
